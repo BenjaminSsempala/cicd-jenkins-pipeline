@@ -138,7 +138,7 @@ For a lasting fix, revert the bad commit (`git revert <sha> && git push`) and ru
 | EC2                    | IMDSv2 required, encrypted root disk, no IAM role attached                                                                                                                                                                                                 |
 | Jenkins                | Login required, CSRF protection on                                                                                                                                                                                                                         |
 
-**Known limitations, acceptable for this lab:**
+**Known limitations, accepted for this setup:**
 
 - HTTP only, no TLS.
 - The Docker Hub repository is public.
@@ -165,7 +165,7 @@ For a lasting fix, revert the bad commit (`git revert <sha> && git push`) and ru
 
 **After every build (automatic):** the `post { always }` block logs out of Docker Hub, removes the build's images from the Jenkins machine and wipes the workspace. Deploy removes the old container and prunes unused images on EC2.
 
-**End of the lab:**
+**Teardown:**
 
 ```bash
 cd infra && terraform destroy                  # removes the instance, security group and key pair
